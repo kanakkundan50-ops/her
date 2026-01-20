@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Question</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fff0f6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      color: #e63946;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #e63946, #ff7aa2);
+      color: white;
+      box-shadow: 0 6px 12px rgba(230, 57, 70, 0.3);
+    }
+
+    #noBtn {
+      background: #ffd6e0;
+      color: #e63946;
+      position: relative;
+    }
+
+    #greeting {
+      display: none;
+      margin-top: 40px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px;
+      color: #e63946;
+      animation: pop 1s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: float 4s linear forwards;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+      100% { transform: translateY(-200px) rotate(-45deg); opacity: 0; }
+    }
+
+    /* Flower blooming */
+    .flower {
+      position: fixed;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: pink;
+      animation: bloom 2s ease forwards;
+    }
+
+    @keyframes bloom {
+      0% { width: 0; height: 0; opacity: 0; }
+      50% { width: 30px; height: 30px; opacity: 1; }
+      100% { width: 50px; height: 50px; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Will YOU Be My Valentine? 💘</h1>
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+  <div id="greeting">HAPPY VALENTINES SONAAAA IN ADVANCE 💖✨🌸</div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const greeting = document.getElementById('greeting');
+
+    // Make "No" button run away
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    // When "Yes" is clicked
+    yesBtn.addEventListener('click', () => {
+      greeting.style.display = 'block';
+      for (let i = 0; i < 30; i++) {
+        createHeart();
+      }
+      for (let i = 0; i < 15; i++) {
+        createFlower();
+      }
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = window.innerHeight + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.style.left = Math.random() * window.innerWidth + 'px';
+      flower.style.top = Math.random() * window.innerHeight + 'px';
+      flower.style.background = ['pink','lightcoral','plum','lavender','peachpuff'][Math.floor(Math.random()*5)];
+      document.body.appendChild(flower);
+
+      setTimeout(() => flower.remove(), 3000);
+    }
+  </script>
+</body>
+</html>
